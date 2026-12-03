@@ -1,0 +1,52 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "eghr"
+version = "1.0.0"
+description = "Evidence-Grounded English Word Recovery in Arabic-English code-switched ASR"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT (code); see NOTICE.md for bundled data" }
+authors = [
+  { name = "Hatem Osama Ismail" },
+  { name = "Mountasser Mohamed Ramadan" },
+  { name = "Samia Heshmat" },
+]
+keywords = ["arabic", "code-switching", "asr", "speech-recognition", "transliteration", "whisper", "post-asr-correction"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "License :: OSI Approved :: MIT License",
+  "Natural Language :: Arabic",
+  "Natural Language :: English",
+  "Topic :: Scientific/Engineering :: Artificial Intelligence",
+  "Topic :: Text Processing :: Linguistic",
+]
+dependencies = ["rapidfuzz>=3", "numpy", "pandas", "jiwer"]
+
+[project.optional-dependencies]
+safe = ["torch", "transformers>=4.30", "huggingface_hub"]
+demo = ["gradio>=4", "torch", "transformers>=4.30", "huggingface_hub"]
+test = ["pytest"]
+
+[project.scripts]
+eghr = "eghr.cli.recover:main"
+
+[project.urls]
+Paper = "https://doi.org/10.1109/ACCESS.2026.3759335"
+Data = "https://doi.org/10.5281/zenodo.24379376"
+
+[tool.setuptools]
+package-dir = { "" = "src" }
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["eghr*"]
+
+[tool.setuptools.package-data]
+eghr = ["resources/*.json", "resources/*.dict"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["camelbert: needs the CAMeLBERT-DA download (pip install 'eghr[safe]')"]

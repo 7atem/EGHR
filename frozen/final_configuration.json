@@ -1,0 +1,21 @@
+{
+  "schema": "eghr-cc-final-configuration-v1",
+  "status": "final",
+  "development_partition": "CC SQL Gold-200 development only",
+  "docker_labels_or_metrics_consulted": false,
+  "gold200_sha256": "b29b8aac927446d9e32d2291e92707e6c9fbf757663339ddd6780b1e4fef3e9d",
+  "development_contract_sha256": "b7147f42dde7344ba57c5cb08f2b61b7a483c07b3a86584778f348ee41627b44",
+  "sensitivity_summary_sha256": "fad62e2421609697da44057b046dd7cb167054cfca34dacce553423647562d0b",
+  "decision_rule": "Starting thresholds retained: neither immediately adjacent value for any parameter produced a prespecified safe macro-F1 gain of at least 0.005.",
+  "decision_rule_sha256": "faf43a65b02e0abba6736bd14a788436c97eb66904993a90ed52a4e4f71d063b",
+  "development_decision_analysis": "cc_rebuild/freeze/development_decision_analysis.json",
+  "development_decision_analysis_sha256": "1625c6666d17aaf1f36a2543bf40452c9726dd51ceb7f9db644fd057c8fe2c1e",
+  "thresholds": {
+    "min_accept_single": 0.8,
+    "min_accept_span": 0.78,
+    "weighted_coverage_floor": 0.4,
+    "normal_runner_up_margin": 0.06,
+    "prefix_peel_stripped_min_for_delta": 0.92,
+    "fusion_synergy_margin": 0.02
+  }
+}

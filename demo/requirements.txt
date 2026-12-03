@@ -1,0 +1,2 @@
+eghr[safe] @ git+https://github.com/7atem/EGHR.git
+gradio>=4

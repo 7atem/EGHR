@@ -1,0 +1,94 @@
+{
+  "schema": "eghr-v6-frozen-spec-v1",
+  "frozen_utc": "2026-11-14T23:38:25Z",
+  "status": "FROZEN_BEFORE_UNSEEN_TEST",
+  "canonical_stage1_engine_sha256": "84d5432c3385de5ae58561154fa285d7691e36aa6ed92f5c0f1178bd11c71a4a",
+  "frozen_config": {
+    "enable_boundaries": true,
+    "enable_gulf_egyptian_morph": true,
+    "spaced_clitic_output": true,
+    "enable_tight_phonetics": true,
+    "enable_cmudict": true,
+    "enable_multiword_fusion": true,
+    "enable_short_word_gate": true,
+    "enable_morph_gate": true,
+    "enable_camelbert_gate": true,
+    "enable_hallucination_guard": true,
+    "enable_geo_proper_guard": true,
+    "min_score_single": 0.83,
+    "min_score_long": 0.83,
+    "min_score_span": 0.83,
+    "runner_up_margin": 0.04,
+    "camel_rank_veto": 200,
+    "camel_surp_veto": 12.0,
+    "morph_min_score_boost": 0.06,
+    "high_freq_veto": 5.9,
+    "camel_exact_loan_exempt": true,
+    "camel_device": "cpu"
+  },
+  "run_rule": {
+    "primary_system": "Track-1 text-only EGHR-V6 (V6Config default: camel_rank_veto=200, camel_surp_veto=12.0) evaluated on pinned faster-whisper large-v3 beam-5 fixed_streams.jsonl",
+    "secondary_ablation": "Track-2 acoustic_repair_v6.py --enable-windowing followed by frozen EGHR-V6",
+    "component_ablations": [
+      "minus_CAMeLBERT",
+      "minus_CALIMA_GLF",
+      "minus_Both_CAMEL_CALIMA",
+      "minus_CMUdict",
+      "minus_GulfEgyMorph",
+      "minus_MultiwordFusion",
+      "minus_ShortWordGate",
+      "minus_GeoProperGuard"
+    ],
+    "sealed_test_policy": "Execute exactly ONCE on zaebuc_unseen, arzen_unseen, and mixat_unseen; ZERO post-run tuning allowed; report every metric including Arabic-control losses and PolyWER regressions.",
+    "leakage_disclosures": {
+      "mixat_v6_unseen_test": "Episode-held-out (same podcast show TheDirection; hosts likely shared between dev and unseen episodes).",
+      "stage1_paper_corpora": "Docker-300 and paper ArzEn/Mixat evaluated after freeze must be labeled NOT HELD-OUT because Stage-1 error analysis informed V6 design."
+    }
+  },
+  "sha256_manifest": {
+    "output/v6_dev_lab/src/eghr_v6.py": {
+      "sha256": "85ac59bfe42f40f5d09fcb442df4571c14a00f825d72ef4e0e7cafb27c419636",
+      "bytes": 49662
+    },
+    "output/v6_dev_lab/src/camelbert_gate.py": {
+      "sha256": "063ab3b8c2f8b4d63ba19d6cc81bfa09ec8f8ae1a5df28ae59cbb536d6a8f22c",
+      "bytes": 6392
+    },
+    "output/v6_dev_lab/acoustic_repair_v6.py": {
+      "sha256": "c44d3c3ba2230055f18e508a63682bdc5280ac1879c831b6a0a3e0614bb8cf21",
+      "bytes": 9113
+    },
+    "output/v6_dev_lab/eval_v6_dev.py": {
+      "sha256": "3d6a6dcdd172380b4391d78dffb16828eac300559502a2b5c314cf7b618069dd",
+      "bytes": 10966
+    },
+    "output/v6_dev_lab/test_v6.py": {
+      "sha256": "6b124a1045dd19dd1851197400e27e5d77ab9841ad2f48014187fccb87cb1478",
+      "bytes": 6811
+    },
+    "output/v6_dev_lab/v6_split_lock.json": {
+      "sha256": "fe6dfbe8d86f5f906338bdb3e2d79d8503164262aaa142835cf30e254ebb3dd9",
+      "bytes": 2125
+    },
+    "output/v6_dev_lab/resources/ARABIC_MORPH_LEXICON.json": {
+      "sha256": "fadb71eca0d6f95dd978ba3421c7dbed6c68af0bb31887d66c481ba58818a05e",
+      "bytes": 30357009
+    },
+    "output/system_context_v5_20261114/resources/cmudict.dict": {
+      "sha256": "81917843c7f44ce2b094ac63873c2c7a4cf802040792c455ba3ca406891c3d22",
+      "bytes": 3618488
+    },
+    "output/v6_dev_lab/results/v6_dev_component_ablation_cpu.json": {
+      "sha256": "d2aea9989ae53b239d7599f58574e4ed33b6762438a1b3833d4731aff26e8753",
+      "bytes": 84143
+    },
+    "output/v6_dev_lab/results/v6_dev_mixat_ablation.json": {
+      "sha256": "15e07e5bc123ddf466cb5d9d493552f9160cbc842a673936f3a4aa09e247bac6",
+      "bytes": 34134
+    },
+    "output/v6_dev_lab/results/v6_dev_track2_repaired.json": {
+      "sha256": "cf94ed1aeb2067e3c3476a1ba6ffb43bb386234e13c7350b90b54b0fa9f5589a",
+      "bytes": 18014
+    }
+  }
+}

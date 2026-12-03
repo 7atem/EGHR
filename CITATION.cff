@@ -1,0 +1,40 @@
+cff-version: 1.2.0
+message: "If you use EGHR, please cite the article."
+type: software
+title: "EGHR: Evidence-Grounded English Word Recovery in Arabic-English Code-Switched ASR"
+abstract: "Evidence-Grounded Hybrid Recovery (EGHR) recovers English words that an Arabic-dominant speech recognizer wrote in Arabic script. The recognizer's English translation proposes candidates, and a phonetically consistent span of the raw transcript authorizes each local edit. Three frozen variants are provided: EGHR-Safe, EGHR-Full and EGHR-Lean."
+authors:
+  - family-names: "Ismail"
+    given-names: "Hatem Osama"
+    orcid: "https://orcid.org/0009-0005-6178-0818"
+    affiliation: "Aswan University"
+  - family-names: "Ramadan"
+    given-names: "Mountasser Mohamed"
+    affiliation: "Aswan University"
+  - family-names: "Heshmat"
+    given-names: "Samia"
+    orcid: "https://orcid.org/0000-0002-0022-2178"
+    affiliation: "Aswan University"
+license: MIT
+version: 1.0.0
+date-released: 2026-11-29
+keywords: ["Arabic-English", "code-switching", "automatic speech recognition", "lexical recovery", "post-ASR correction", "transliteration"]
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.24379376
+    description: "Text-level replay package of the article (restricted access)"
+preferred-citation:
+  type: article
+  title: "EGHR: Evidence-Grounded English Word Recovery in Arabic-English Code-Switched ASR"
+  authors:
+    - family-names: "Ismail"
+      given-names: "Hatem Osama"
+      orcid: "https://orcid.org/0009-0005-6178-0818"
+    - family-names: "Ramadan"
+      given-names: "Mountasser Mohamed"
+    - family-names: "Heshmat"
+      given-names: "Samia"
+      orcid: "https://orcid.org/0000-0002-0022-2178"
+  journal: "IEEE Access"
+  year: 2026
+  doi: "10.1109/ACCESS.2026.3759335"
