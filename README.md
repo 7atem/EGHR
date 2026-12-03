@@ -2,6 +2,8 @@
 
 **Recover English words that Arabic speech recognizers write in Arabic script, using local, auditable edits.**
 
+[![Open the demo in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/7atem/EGHR/blob/main/demo/EGHR_demo.ipynb)
+
 Arabic-dominant ASR systems such as Whisper keep the *sound* of English words in code-switched speech but write them in Arabic letters. For example, *application* comes out as `الابليكيشن`. The word can then no longer be found by search, and one term appears under many spellings. EGHR fixes this after recognition, without retraining the recognizer and without letting a generative model rewrite the transcript.
 
 > H. O. Ismail, M. M. Ramadan, and S. Heshmat, "EGHR: Evidence-Grounded English Word Recovery in Arabic-English Code-Switched ASR," *IEEE Access*, 2026. [doi:10.1109/ACCESS.2026.3759335](https://doi.org/10.1109/ACCESS.2026.3759335)
@@ -124,7 +126,9 @@ mean_f1, per_segment = term_f1(system_outputs, reference_transcripts)
 
 ## Demo
 
-`demo/` contains a Gradio app: paste a transcript and its translation, and see each EGHR variant's edits side by side. Run it with `pip install -e ".[demo]" && python demo/app.py`. It is ready to deploy as a Hugging Face Space.
+[![Open the demo in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/7atem/EGHR/blob/main/demo/EGHR_demo.ipynb)
+
+`demo/` contains a Gradio app: paste a transcript and its translation, and see each EGHR variant's edits side by side. To try it without installing anything, open the notebook in Colab and choose *Runtime → Run all*; the last cell prints a public link to the app. To run it locally: `pip install -e ".[demo]" && python demo/app.py`.
 
 ## Citation
 

@@ -1,4 +1,4 @@
-"""EGHR web demo (Gradio). Run locally with `python demo/app.py`; deploys as a Hugging Face Space."""
+"""EGHR web demo (Gradio). Run locally with `python demo/app.py`; also runs in Colab (demo/EGHR_demo.ipynb)."""
 from __future__ import annotations
 
 import html
@@ -81,7 +81,11 @@ CSS = """
 .note {color: var(--body-text-color-subdued); margin-top: 2px;}
 """
 
-with gr.Blocks(title=TITLE, css=CSS) as demo:
+# Gradio 6 takes css in launch(); Gradio 4-5 take it in Blocks().
+_V6 = int(gr.__version__.split(".")[0]) >= 6
+LAUNCH_KW = {"css": CSS} if _V6 else {}
+
+with gr.Blocks(title=TITLE, **({} if _V6 else {"css": CSS})) as demo:
     gr.Markdown(f"# {TITLE}\n{INTRO}")
     with gr.Row():
         raw_in = gr.Textbox(label="Raw transcript (Arabic script)", lines=3, rtl=True)
@@ -97,4 +101,4 @@ with gr.Blocks(title=TITLE, css=CSS) as demo:
     go.click(run, [raw_in, tr_in, variants], [out_html, ledger])
 
 if __name__ == "__main__":
-    demo.launch()
+    demo.launch(**LAUNCH_KW)
